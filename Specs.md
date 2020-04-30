@@ -35,17 +35,48 @@ Locations checked, in order :
 mkrc
 ====
 
-mkrc is used to register files in your dotfiles directory. The first in the list is used (check §"dotfiles location" above)
+mkrc registers files in your dotfiles directory. The first in the list is used (check §"dotfiles location" above)
 
-* mkrc can't register a symlink or a file located inside a symlinked dir
+Workflow
+-------
+
+* Get specific options (includes reading `rcrc` file)
+* Identify all files to handle (wildcards from commandline)
+  * Automatically exclude files which are a symlink or located in a symlinked directory below `$HOME`
+* Loop to 
+  * create the path
+  * move the file there (without dot)
+  * install back with `rcup`
+
+appendix
+--------
 
 * FIXME: mkrc builds all args for -S and -u => Move to one loop on files, and generate shorter commands to update, pushing symlink and undotted params to install_args
 
 rcup
 ====
 
+ rcup updates `$HOME` with files from your dotfiles directories.
+
+worfklow
+--------
+
+* Get specific options (includes reading `rcrc` file)
+* Trigger `pre up` hooks
+* Use `lsrc` to list all files (origin and dest)
+* Loop on all files
+  * if file exists, try to replace it
+  * else link it
+* Trigger `post up` hooks
+
+appendix
+--------
+
+FIXME: sample usage of hooks
+
 rcdn
 ====
+
 
 
 lsrc
