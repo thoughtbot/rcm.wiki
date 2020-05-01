@@ -61,7 +61,7 @@ rcup
 worfklow
 --------
 
-* Get specific options (includes reading `rcrc` file)
+* Get specific options (includes reading `RCRC` file)
 * Trigger `pre up` hooks
 * Use `lsrc` to list all files (origin and dest)
 * Loop on all files
@@ -72,12 +72,33 @@ worfklow
 appendix
 --------
 
-FIXME: sample usage of hooks
+Add sample usage of hooks
 
 rcdn
 ====
 
+ rcdn removes installed dotfiles from your `$HOME`. It doesn't remove any files from the dotfiles directory
 
+ The Copied files are removed if they were added to the COPY_ALWAYS variable, either on commandline or in RCRC
+
+workflow
+--------
+
+* Get specific options (includes reading `RCRC` file)
+* Trigger `pre down` hooks
+* Use `lsrc` to list all files (origin and dest)
+* Loop on all files
+  * walk back the path from file to `$HOME`
+    * if symlink exists, remove it
+    * if file exists and is in "COPY_ALWAYS", remove it
+* Trigger `post down` hooks
+
+appendix
+--------
+
+Suggest a -C option to enforce a copied file to be removed without requiring the COPY_ALWAYS
+
+Add sample usage of hooks
 
 lsrc
 ====
