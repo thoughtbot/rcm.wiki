@@ -103,3 +103,36 @@ Add sample usage of hooks
 lsrc
 ====
 
+ lsrc lists all dotfiles, at origin and destination, for all dotfiles directories found.
+
+It is actually this program which computes how a file will be delivered.
+
+workflow
+--------
+
+* Get specific options (includes reading `RCRC` file)
+* Loop on all dotfiles directories (first found file takes precedence)
+  * if there is a *host* folder, walk into it and process files
+  * if there is a *tag* folder, walk into it and process files
+  * process standard files
+
+File processing is:
+
+* if current file doesn't exist, simply skip it
+* if current file is excluded, skip it
+  * a file is excluded if its basename or its full path inside dotfiles directory match an exclusion
+* if current file is a folder and is not in the SYMLINK_DIRS list 
+  * recurse into it and loop back to File processing
+* else (current file is not excluded or is a to-be-symlinked dir)
+  * build destination absolute path 
+  * compute origin absolute path
+  * add sigil if required
+  * if destination wasn't already handled, display the pair `origin:destination`
+    * already handled, by a `host-*` dir, a `tag-*` dir, or a previous dotfiles directory
+ 
+
+appendix
+--------
+
+Check if test exists for commit a7c2b6bed845b8512e878c992e07841ea9b88462
+
