@@ -56,7 +56,8 @@ appendix
 rcup
 ====
 
- rcup updates `$HOME` with files from your dotfiles directories.
+rcup updates `$HOME` with files from your dotfiles directories.
+`FILES` arguments are files **relative** to `$DOTFILES_DIR`
 
 worfklow
 --------
